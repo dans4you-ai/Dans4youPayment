@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Dans4you</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .logo-container {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .logo {
+            max-width: 200px;
+            border-radius: 50%;
+            border: 4px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 0 25px rgba(0, 200, 255, 0.5);
+            transition: transform 0.5s ease;
+        }
+        
+        .logo:hover {
+            transform: scale(1.05);
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            position: relative;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #f8f9fa;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.8;
+        }
+        
+        .payment-container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            margin-bottom: 30px;
+        }
+        
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .payment-card {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease, background 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .payment-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .payment-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .payment-icon {
+            font-size: 2rem;
+            margin-right: 15px;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .payment-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+        
+        .payment-details {
+            margin-top: 10px;
+        }
+        
+        .payment-number {
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-top: 5px;
+            display: inline-block;
+            font-family: monospace;
+        }
+        
+        .copy-btn {
+            margin-top: 10px;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        
+        .copy-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        .instructions {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+        }
+        
+        .instructions h3 {
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        .instructions ol {
+            padding-left: 20px;
+        }
+        
+        .instructions li {
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+        
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle linear infinite;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 1; }
+        }
+        
+        @media (max-width: 768px) {
+            .payment-methods {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .logo {
+                max-width: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+    
+    <div class="container">
+        <div class="logo-container">
+            <img src="https://img1.pixhost.to/images/8189/634369362_ochobot.jpg" alt="Dans4you Logo" class="logo">
+        </div>
+        
+        <header>
+            <h1>Payment Dans4you</h1>
+            <p class="subtitle">Pilih metode pembayaran yang Anda inginkan</p>
+        </header>
+        
+        <div class="payment-container">
+            <div class="payment-methods">
+                <div class="payment-card">
+                    <div class="payment-header">
+                        <div class="payment-icon" style="color: #00a3ff;">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <div class="payment-title">Dana</div>
+                    </div>
+                    <div class="payment-details">
+                        <p>Nomor Telepon:</p>
+                        <span class="payment-number">0881011892305</span>
+                        <button class="copy-btn" onclick="copyToClipboard('0881011892305', 'Dana')">
+                            <i class="fas fa-copy"></i> Salin Nomor
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="payment-card">
+                    <div class="payment-header">
+                        <div class="payment-icon" style="color: #00a6ff;">
+                            <i class="fab fa-google-wallet"></i>
+                        </div>
+                        <div class="payment-title">Gopay</div>
+                    </div>
+                    <div class="payment-details">
+                        <p>Nomor Telepon:</p>
+                        <span class="payment-number">083872735426</span>
+                        <button class="copy-btn" onclick="copyToClipboard('083872735426', 'Gopay')">
+                            <i class="fas fa-copy"></i> Salin Nomor
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="payment-card">
+                    <div class="payment-header">
+                        <div class="payment-icon" style="color: #764abc;">
+                            <i class="fas fa-wallet"></i>
+                        </div>
+                        <div class="payment-title">OVO</div>
+                    </div>
+                    <div class="payment-details">
+                        <p>Nomor Telepon:</p>
+                        <span class="payment-number">083872735426</span>
+                        <button class="copy-btn" onclick="copyToClipboard('083872735426', 'OVO')">
+                            <i class="fas fa-copy"></i> Salin Nomor
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="payment-card">
+                    <div class="payment-header">
+                        <div class="payment-icon" style="color: #ff3c00;">
+                            <i class="fas fa-shopping-bag"></i>
+                        </div>
+                        <div class="payment-title">ShopeePay</div>
+                    </div>
+                    <div class="payment-details">
+                        <p>Nomor Telepon:</p>
+                        <span class="payment-number">087735073038</span>
+                        <button class="copy-btn" onclick="copyToClipboard('087735073038', 'ShopeePay')">
+                            <i class="fas fa-copy"></i> Salin Nomor
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="instructions">
+                <h3>Instruksi Pembayaran:</h3>
+                <ol>
+                    <li>Pilih metode pembayaran yang ingin Anda gunakan</li>
+                    <li>Salin nomor yang tertera dengan menekan tombol "Salin Nomor"</li>
+                    <li>Buka aplikasi pembayaran yang sesuai di ponsel Anda</li>
+                    <li>Tempel nomor yang telah disalin dan lakukan pembayaran</li>
+                    <li>Simpan bukti pembayaran untuk konfirmasi</li>
+                </ol>
+            </div>
+        </div>
+        
+        <footer>
+            <p>&copy; 2023 Dans4you Payment. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Membuat efek bintang
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            const starsCount = 150;
+            
+            for (let i = 0; i < starsCount; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                
+                const size = Math.random() * 3;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.top = `${Math.random() * 100}%`;
+                
+                star.style.animationDuration = `${Math.random() * 3 + 2}s`;
+                star.style.animationDelay = `${Math.random() * 2}s`;
+                
+                starsContainer.appendChild(star);
+            }
+        }
+        
+        // Fungsi untuk menyalin teks ke clipboard
+        function copyToClipboard(text, method) {
+            navigator.clipboard.writeText(text).then(() => {
+                alert(`Nomor ${method} berhasil disalin: ${text}`);
+            }).catch(err => {
+                console.error('Gagal menyalin teks: ', err);
+            });
+        }
+        
+        // Jalankan saat halaman dimuat
+        window.onload = function() {
+            createStars();
+        };
+    </script>
+</body>
+</html>
