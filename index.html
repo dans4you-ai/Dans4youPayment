@@ -3,525 +3,466 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Billing Dans4you</title>
+    <title>Payment Nebula - Dans4you</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
         }
         
         body {
-            background: linear-gradient(135deg, #1a2a3a, #2d3b4a);
-            color: #333;
+            background: linear-gradient(135deg, #0c0e2a, #1a1b40, #2c1b4a);
+            color: #fff;
             min-height: 100vh;
             padding: 20px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
+            overflow-x: hidden;
         }
         
         .container {
             width: 100%;
             max-width: 1000px;
             margin: 0 auto;
+            z-index: 2;
+            position: relative;
         }
         
-        .invoice-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: #2c3e50;
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
             padding: 20px;
-            border-radius: 10px 10px 0 0;
-            color: white;
-        }
-        
-        .company-info {
-            display: flex;
-            align-items: center;
+            position: relative;
         }
         
         .logo {
-            width: 70px;
-            height: 70px;
-            border-radius: 10px;
-            margin-right: 15px;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
             object-fit: cover;
-            border: 2px solid #ff7b00;
-        }
-        
-        .company-details h1 {
-            font-size: 1.8rem;
-            margin-bottom: 5px;
-            color: #fff;
-        }
-        
-        .invoice-info {
-            text-align: right;
-        }
-        
-        .invoice-id {
-            font-size: 1.2rem;
-            margin-bottom: 5px;
-            color: #ff7b00;
-            font-weight: bold;
-        }
-        
-        .invoice-date {
-            font-size: 0.9rem;
-            opacity: 0.9;
-        }
-        
-        .billing-container {
-            background: white;
-            border-radius: 0 0 10px 10px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-            overflow: hidden;
-            margin-bottom: 30px;
-        }
-        
-        .billing-details {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-            padding: 25px;
-            background: #f9f9f9;
-        }
-        
-        .detail-card {
-            background: white;
-            padding: 20px;
-            border-radius: 8px;
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
-        }
-        
-        .detail-card h3 {
-            color: #2c3e50;
-            margin-bottom: 15px;
-            padding-bottom: 10px;
-            border-bottom: 2px solid #ff7b00;
-            font-size: 1.1rem;
-        }
-        
-        .detail-item {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 10px;
-            padding-bottom: 10px;
-            border-bottom: 1px dashed #eee;
-        }
-        
-        .detail-item:last-child {
-            border-bottom: none;
-        }
-        
-        .item-label {
-            font-weight: 500;
-            color: #555;
-        }
-        
-        .item-value {
-            font-weight: 600;
-            color: #2c3e50;
-        }
-        
-        .payment-section {
-            padding: 25px;
-        }
-        
-        .payment-section h2 {
-            color: #2c3e50;
             margin-bottom: 20px;
-            padding-bottom: 10px;
-            border-bottom: 2px solid #ff7b00;
+            border: 3px solid #7e42cc;
+            box-shadow: 0 0 25px #9c50ea;
+            animation: pulse 3s infinite alternate;
         }
         
-        .payment-methods {
+        @keyframes pulse {
+            0% { box-shadow: 0 0 25px #9c50ea; }
+            100% { box-shadow: 0 0 40px #7e42cc, 0 0 70px #5a2d96; }
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #a45deb, #5a9df1, #42d6d9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 10px rgba(164, 93, 235, 0.3);
+            letter-spacing: 1px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.8;
+            margin-bottom: 10px;
+            color: #b9b0f8;
+        }
+        
+        .nebula-container {
+            background: rgba(18, 20, 48, 0.7);
+            backdrop-filter: blur(12px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            margin-bottom: 30px;
+            border: 1px solid rgba(126, 66, 204, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .nebula-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(126, 66, 204, 0.1) 0%, transparent 70%);
+            transform: rotate(30deg);
+            z-index: -1;
+        }
+        
+        .payment-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 20px;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
             margin-top: 20px;
         }
         
         .payment-card {
-            background: white;
-            border-radius: 8px;
-            padding: 20px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-            border-left: 4px solid #ff7b00;
-            transition: transform 0.3s ease;
+            background: linear-gradient(135deg, rgba(42, 30, 90, 0.7), rgba(28, 25, 60, 0.7));
+            border-radius: 16px;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(126, 66, 204, 0.2);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .payment-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(126, 66, 204, 0.1), rgba(90, 157, 241, 0.1));
+            z-index: -1;
         }
         
         .payment-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3), 0 0 15px rgba(126, 66, 204, 0.4);
         }
         
         .payment-header {
             display: flex;
             align-items: center;
-            margin-bottom: 15px;
+            margin-bottom: 20px;
         }
         
         .payment-icon {
-            font-size: 1.8rem;
+            font-size: 2.2rem;
             margin-right: 15px;
-            width: 45px;
-            height: 45px;
+            width: 60px;
+            height: 60px;
             display: flex;
             align-items: center;
             justify-content: center;
             border-radius: 50%;
-            background: #f5f5f5;
-            color: #ff7b00;
+            background: rgba(18, 20, 48, 0.8);
+            box-shadow: 0 0 15px rgba(126, 66, 204, 0.4);
         }
         
         .payment-title {
-            font-size: 1.2rem;
+            font-size: 1.4rem;
             font-weight: 600;
-            color: #2c3e50;
+            background: linear-gradient(45deg, #a45deb, #5a9df1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
         
         .payment-details {
             margin-top: 10px;
         }
         
+        .payment-label {
+            font-size: 0.9rem;
+            color: #b9b0f8;
+            margin-bottom: 5px;
+        }
+        
         .payment-number {
-            font-size: 1rem;
-            letter-spacing: 1px;
-            background: #f9f9f9;
-            padding: 10px 15px;
-            border-radius: 6px;
-            margin-top: 5px;
+            font-size: 1.2rem;
+            letter-spacing: 1.5px;
+            background: rgba(18, 20, 48, 0.6);
+            padding: 12px 15px;
+            border-radius: 10px;
+            margin-top: 8px;
             display: inline-block;
             font-family: monospace;
-            color: #2c3e50;
-            border: 1px dashed #ddd;
+            border: 1px solid rgba(126, 66, 204, 0.3);
+            color: #fff;
+            text-shadow: 0 0 5px rgba(164, 93, 235, 0.5);
         }
         
         .copy-btn {
-            margin-top: 10px;
-            background: #ff7b00;
+            margin-top: 15px;
+            background: linear-gradient(45deg, #7e42cc, #5a9df1);
             border: none;
             color: white;
-            padding: 8px 15px;
-            border-radius: 6px;
+            padding: 10px 18px;
+            border-radius: 8px;
             cursor: pointer;
-            transition: background 0.3s ease;
-            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 4px 10px rgba(126, 66, 204, 0.3);
         }
         
         .copy-btn:hover {
-            background: #e66f00;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(126, 66, 204, 0.4);
         }
         
         .instructions {
-            margin-top: 30px;
-            padding: 20px;
-            background: #f9f9f9;
-            border-radius: 8px;
-            border-left: 4px solid #ff7b00;
+            margin-top: 40px;
+            padding: 25px;
+            background: rgba(18, 20, 48, 0.6);
+            border-radius: 16px;
+            border: 1px solid rgba(126, 66, 204, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .instructions::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #7e42cc, #5a9df1, #42d6d9);
         }
         
         .instructions h3 {
-            margin-bottom: 15px;
-            font-size: 1.2rem;
-            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+            color: #a45deb;
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
         
         .instructions ol {
             padding-left: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
         }
         
         .instructions li {
-            margin-bottom: 10px;
-            line-height: 1.5;
-            color: #555;
-        }
-        
-        .summary {
-            background: #2c3e50;
-            color: white;
-            padding: 20px;
+            margin-bottom: 12px;
+            line-height: 1.6;
+            color: #d5d0ff;
+            padding: 10px;
             border-radius: 8px;
-            margin-top: 30px;
-        }
-        
-        .summary h3 {
-            margin-bottom: 15px;
-            font-size: 1.2rem;
-            color: #ff7b00;
-        }
-        
-        .summary-item {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 10px;
-            padding-bottom: 10px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-        }
-        
-        .total {
-            font-size: 1.3rem;
-            font-weight: bold;
-            color: #ff7b00;
-            margin-top: 10px;
-            padding-top: 10px;
-            border-top: 2px solid rgba(255, 255, 255, 0.2);
+            background: rgba(42, 30, 90, 0.3);
         }
         
         footer {
             text-align: center;
-            margin-top: 30px;
-            color: #fff;
+            margin-top: 40px;
+            opacity: 0.7;
             font-size: 0.9rem;
-            opacity: 0.8;
+            color: #b9b0f8;
         }
         
-        .action-buttons {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            margin-top: 30px;
+        /* Nebula Background Elements */
+        .nebula-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
         }
         
-        .btn {
-            padding: 12px 25px;
-            border-radius: 6px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            border: none;
-            font-size: 1rem;
+        .nebula-star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle linear infinite;
         }
         
-        .btn-primary {
-            background: #ff7b00;
-            color: white;
+        .nebula-cloud {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(126, 66, 204, 0.2) 0%, transparent 70%);
+            filter: blur(15px);
+            animation: drift linear infinite;
         }
         
-        .btn-primary:hover {
-            background: #e66f00;
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 1; }
         }
         
-        .btn-secondary {
-            background: #2c3e50;
-            color: white;
-        }
-        
-        .btn-secondary:hover {
-            background: #1e2a38;
+        @keyframes drift {
+            0% { transform: translateX(0) translateY(0); }
+            100% { transform: translateX(100px) translateY(50px); }
         }
         
         @media (max-width: 768px) {
-            .billing-details {
+            .payment-grid {
                 grid-template-columns: 1fr;
             }
             
-            .payment-methods {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .logo {
+                width: 100px;
+                height: 100px;
+            }
+            
+            .instructions ol {
                 grid-template-columns: 1fr;
-            }
-            
-            .invoice-header {
-                flex-direction: column;
-                text-align: center;
-            }
-            
-            .company-info {
-                margin-bottom: 15px;
-                justify-content: center;
-            }
-            
-            .invoice-info {
-                text-align: center;
-            }
-            
-            .action-buttons {
-                flex-direction: column;
             }
         }
     </style>
 </head>
 <body>
+    <div class="nebula-bg" id="nebula-bg"></div>
+    
     <div class="container">
-        <div class="invoice-header">
-            <div class="company-info">
-                <img src="https://img1.pixhost.to/images/8189/634369362_ochobot.jpg" alt="Dans4you Logo" class="logo">
-                <div class="company-details">
-                    <h1>Dans4you</h1>
-                    <p>Digital Solutions Provider</p>
-                </div>
-            </div>
-            <div class="invoice-info">
-                <div class="invoice-id">INV-2023-0895</div>
-                <div class="invoice-date">Tanggal: 12 November 2023</div>
-            </div>
+        <div class="header">
+            <img src="https://img1.pixhost.to/images/8189/634369362_ochobot.jpg" alt="Dans4you Logo" class="logo">
+            <h1>Payment Dans4you</h1>
+            <p class="subtitle">Lakukan pembayaran dengan metode yang tersedia</p>
+            <p class="subtitle">Tema Nebula</p>
         </div>
         
-        <div class="billing-container">
-            <div class="billing-details">
-                <div class="detail-card">
-                    <h3>Informasi Tagihan</h3>
-                    <div class="detail-item">
-                        <span class="item-label">No. Tagihan</span>
-                        <span class="item-value">BIL-2023-1087</span>
+        <div class="nebula-container">
+            <div class="payment-grid">
+                <div class="payment-card">
+                    <div class="payment-header">
+                        <div class="payment-icon" style="color: #00a3ff;">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <div class="payment-title">Dana</div>
                     </div>
-                    <div class="detail-item">
-                        <span class="item-label">Jatuh Tempo</span>
-                        <span class="item-value">19 November 2023</span>
-                    </div>
-                    <div class="detail-item">
-                        <span class="item-label">Status</span>
-                        <span class="item-value" style="color: #ff7b00; font-weight: bold;">Menunggu Pembayaran</span>
-                    </div>
-                    <div class="detail-item">
-                        <span class="item-label">Metode Pembayaran</span>
-                        <span class="item-value">Transfer E-Wallet</span>
+                    <div class="payment-details">
+                        <p class="payment-label">Nomor Telepon:</p>
+                        <span class="payment-number">0881011892305</span>
+                        <button class="copy-btn" onclick="copyToClipboard('0881011892305', 'Dana')">
+                            <i class="fas fa-copy"></i> Salin Nomor
+                        </button>
                     </div>
                 </div>
                 
-                <div class="detail-card">
-                    <h3>Detail Pelanggan</h3>
-                    <div class="detail-item">
-                        <span class="item-label">Nama</span>
-                        <span class="item-value">Pelanggan Dans4you</span>
+                <div class="payment-card">
+                    <div class="payment-header">
+                        <div class="payment-icon" style="color: #00a6ff;">
+                            <i class="fab fa-google-wallet"></i>
+                        </div>
+                        <div class="payment-title">Gopay</div>
                     </div>
-                    <div class="detail-item">
-                        <span class="item-label">Email</span>
-                        <span class="item-value">customer@example.com</span>
+                    <div class="payment-details">
+                        <p class="payment-label">Nomor Telepon:</p>
+                        <span class="payment-number">083872735426</span>
+                        <button class="copy-btn" onclick="copyToClipboard('083872735426', 'Gopay')">
+                            <i class="fas fa-copy"></i> Salin Nomor
+                        </button>
                     </div>
-                    <div class="detail-item">
-                        <span class="item-label">No. Telepon</span>
-                        <span class="item-value">+62 812 3456 7890</span>
+                </div>
+                
+                <div class="payment-card">
+                    <div class="payment-header">
+                        <div class="payment-icon" style="color: #764abc;">
+                            <i class="fas fa-wallet"></i>
+                        </div>
+                        <div class="payment-title">OVO</div>
                     </div>
-                    <div class="detail-item">
-                        <span class="item-label">Layanan</span>
-                        <span class="item-value">Paket Premium</span>
+                    <div class="payment-details">
+                        <p class="payment-label">Nomor Telepon:</p>
+                        <span class="payment-number">083872735426</span>
+                        <button class="copy-btn" onclick="copyToClipboard('083872735426', 'OVO')">
+                            <i class="fas fa-copy"></i> Salin Nomor
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="payment-card">
+                    <div class="payment-header">
+                        <div class="payment-icon" style="color: #ff3c00;">
+                            <i class="fas fa-shopping-bag"></i>
+                        </div>
+                        <div class="payment-title">ShopeePay</div>
+                    </div>
+                    <div class="payment-details">
+                        <p class="payment-label">Nomor Telepon:</p>
+                        <span class="payment-number">087735073038</span>
+                        <button class="copy-btn" onclick="copyToClipboard('087735073038', 'ShopeePay')">
+                            <i class="fas fa-copy"></i> Salin Nomor
+                        </button>
                     </div>
                 </div>
             </div>
             
-            <div class="payment-section">
-                <h2>Metode Pembayaran</h2>
-                <div class="payment-methods">
-                    <div class="payment-card">
-                        <div class="payment-header">
-                            <div class="payment-icon">
-                                <i class="fas fa-money-bill-wave"></i>
-                            </div>
-                            <div class="payment-title">Dana</div>
-                        </div>
-                        <div class="payment-details">
-                            <p>Nomor Telepon:</p>
-                            <span class="payment-number">0881011892305</span>
-                            <button class="copy-btn" onclick="copyToClipboard('0881011892305', 'Dana')">
-                                <i class="fas fa-copy"></i> Salin Nomor
-                            </button>
-                        </div>
-                    </div>
-                    
-                    <div class="payment-card">
-                        <div class="payment-header">
-                            <div class="payment-icon">
-                                <i class="fab fa-google-wallet"></i>
-                            </div>
-                            <div class="payment-title">Gopay</div>
-                        </div>
-                        <div class="payment-details">
-                            <p>Nomor Telepon:</p>
-                            <span class="payment-number">083872735426</span>
-                            <button class="copy-btn" onclick="copyToClipboard('083872735426', 'Gopay')">
-                                <i class="fas fa-copy"></i> Salin Nomor
-                            </button>
-                        </div>
-                    </div>
-                    
-                    <div class="payment-card">
-                        <div class="payment-header">
-                            <div class="payment-icon">
-                                <i class="fas fa-wallet"></i>
-                            </div>
-                            <div class="payment-title">OVO</div>
-                        </div>
-                        <div class="payment-details">
-                            <p>Nomor Telepon:</p>
-                            <span class="payment-number">083872735426</span>
-                            <button class="copy-btn" onclick="copyToClipboard('083872735426', 'OVO')">
-                                <i class="fas fa-copy"></i> Salin Nomor
-                            </button>
-                        </div>
-                    </div>
-                    
-                    <div class="payment-card">
-                        <div class="payment-header">
-                            <div class="payment-icon">
-                                <i class="fas fa-shopping-bag"></i>
-                            </div>
-                            <div class="payment-title">ShopeePay</div>
-                        </div>
-                        <div class="payment-details">
-                            <p>Nomor Telepon:</p>
-                            <span class="payment-number">087735073038</span>
-                            <button class="copy-btn" onclick="copyToClipboard('087735073038', 'ShopeePay')">
-                                <i class="fas fa-copy"></i> Salin Nomor
-                            </button>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="instructions">
-                    <h3>Instruksi Pembayaran:</h3>
-                    <ol>
-                        <li>Pilih metode pembayaran yang ingin Anda gunakan</li>
-                        <li>Salin nomor yang tertera dengan menekan tombol "Salin Nomor"</li>
-                        <li>Buka aplikasi pembayaran yang sesuai di ponsel Anda</li>
-                        <li>Tempel nomor yang telah disalin dan lakukan pembayaran</li>
-                        <li>Simpan bukti pembayaran untuk konfirmasi</li>
-                        <li>Klik tombol "Konfirmasi Pembayaran" setelah transfer</li>
-                    </ol>
-                </div>
-                
-                <div class="summary">
-                    <h3>Rincian Tagihan</h3>
-                    <div class="summary-item">
-                        <span>Paket Premium</span>
-                        <span>Rp 149.000</span>
-                    </div>
-                    <div class="summary-item">
-                        <span>Pajak (10%)</span>
-                        <span>Rp 14.900</span>
-                    </div>
-                    <div class="summary-item">
-                        <span>Diskon</span>
-                        <span>-Rp 15.000</span>
-                    </div>
-                    <div class="summary-item total">
-                        <span>TOTAL</span>
-                        <span>Rp 148.900</span>
-                    </div>
-                </div>
-                
-                <div class="action-buttons">
-                    <button class="btn btn-primary">
-                        <i class="fas fa-check-circle"></i> Konfirmasi Pembayaran
-                    </button>
-                    <button class="btn btn-secondary">
-                        <i class="fas fa-download"></i> Download Invoice
-                    </button>
-                </div>
+            <div class="instructions">
+                <h3><i class="fas fa-info-circle"></i> Instruksi Pembayaran:</h3>
+                <ol>
+                    <li>Pilih metode pembayaran yang ingin Anda gunakan</li>
+                    <li>Salin nomor yang tertera dengan menekan tombol "Salin Nomor"</li>
+                    <li>Buka aplikasi pembayaran yang sesuai di ponsel Anda</li>
+                    <li>Tempel nomor yang telah disalin dan lakukan pembayaran</li>
+                    <li>Simpan bukti pembayaran untuk konfirmasi</li>
+                    <li>Kirim bukti pembayaran ke admin untuk proses verifikasi</li>
+                </ol>
             </div>
         </div>
         
         <footer>
-            <p>&copy; 2023 Dans4you Billing System. All rights reserved.</p>
+            <p>&copy; 2023 Dans4you Nebula Payment. All rights reserved.</p>
         </footer>
     </div>
 
     <script>
+        // Membuat efek nebula dengan bintang dan awan nebula
+        function createNebula() {
+            const nebulaBg = document.getElementById('nebula-bg');
+            
+            // Membuat bintang
+            for (let i = 0; i < 150; i++) {
+                const star = document.createElement('div');
+                star.classList.add('nebula-star');
+                
+                const size = Math.random() * 3;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.top = `${Math.random() * 100}%`;
+                
+                star.style.animationDuration = `${Math.random() * 3 + 2}s`;
+                star.style.animationDelay = `${Math.random() * 2}s`;
+                
+                nebulaBg.appendChild(star);
+            }
+            
+            // Membuat awan nebula
+            for (let i = 0; i < 15; i++) {
+                const cloud = document.createElement('div');
+                cloud.classList.add('nebula-cloud');
+                
+                const size = Math.random() * 300 + 100;
+                cloud.style.width = `${size}px`;
+                cloud.style.height = `${size}px`;
+                
+                cloud.style.left = `${Math.random() * 100}%`;
+                cloud.style.top = `${Math.random() * 100}%`;
+                
+                // Warna nebula acak
+                const colors = [
+                    'rgba(126, 66, 204, 0.2)', 
+                    'rgba(90, 157, 241, 0.2)', 
+                    'rgba(66, 214, 217, 0.2)',
+                    'rgba(164, 93, 235, 0.2)'
+                ];
+                cloud.style.background = `radial-gradient(circle, ${colors[Math.floor(Math.random() * colors.length)]} 0%, transparent 70%)`;
+                
+                cloud.style.animationDuration = `${Math.random() * 30 + 30}s`;
+                cloud.style.animationDelay = `${Math.random() * 10}s`;
+                
+                nebulaBg.appendChild(cloud);
+            }
+        }
+        
         // Fungsi untuk menyalin teks ke clipboard
         function copyToClipboard(text, method) {
             navigator.clipboard.writeText(text).then(() => {
@@ -531,16 +472,10 @@
             });
         }
         
-        // Menetapkan tanggal hari ini
-        document.addEventListener('DOMContentLoaded', function() {
-            const today = new Date();
-            const dueDate = new Date();
-            dueDate.setDate(today.getDate() + 7);
-            
-            const options = { day: 'numeric', month: 'long', year: 'numeric' };
-            document.querySelector('.invoice-date').textContent = 'Tanggal: ' + today.toLocaleDateString('id-ID', options);
-            document.querySelector('.detail-item:nth-child(2) .item-value').textContent = dueDate.toLocaleDateString('id-ID', options);
-        });
+        // Jalankan saat halaman dimuat
+        window.onload = function() {
+            createNebula();
+        };
     </script>
 </body>
 </html>
